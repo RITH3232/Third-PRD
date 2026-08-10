@@ -1,0 +1,205 @@
+CampusTrack - Student Academic Management System
+Pseudocode
+
+START
+
+Create Scanner object
+Print CampusTrack welcome banner
+
+DO (repeat for every student)
+
+    -- STUDENT PROFILE --
+    Read student ID (single word)
+    Consume pending newline
+    Read full name (complete line)
+
+    Read age
+    WHILE age < 15 OR age > 35
+        Print "Invalid age" message
+        Read age again
+    END WHILE
+    Print "Age accepted."
+
+    Read email (single word)
+
+    Print course menu (BCA, B.Sc Computer Science, B.E/B.Tech, MCA, Other) once
+
+    DO
+        Read course choice
+        Use switch(course choice):
+            1 -> course = BCA,               base fee = 35000
+            2 -> course = B.Sc Computer Sci,  base fee = 30000
+            3 -> course = B.E/B.Tech,         base fee = 50000
+            4 -> course = MCA,                base fee = 45000
+            5 -> course = Other,              base fee = 25000
+            default -> print "Invalid course choice" message
+    WHILE course choice is not 1-5
+    Print "Course selected: <course name>"
+
+    Read semester
+    WHILE semester < 1 OR semester > 8
+        Print "Invalid semester" message
+        Read semester again
+    END WHILE
+
+    Consume pending newline
+    Read career goal (complete line)
+
+    -- SUBJECT MARKS --
+    FOR each of the five subjects (Java, SQL, Web Technology, Aptitude, Communication)
+        Read marks
+        WHILE marks < 0 OR marks > 100
+            Print "Invalid marks" message
+            Read marks again
+        END WHILE
+        Print "<Subject> marks accepted."
+    END FOR (five separate variables are used, no array)
+
+    total marks = java + sql + web + aptitude + communication
+    percentage  = (double) total marks / 5
+
+    javaPass       = java marks >= 35
+    sqlPass        = sql marks >= 35
+    webPass        = web marks >= 35
+    aptitudePass   = aptitude marks >= 35
+    commPass       = communication marks >= 35
+
+    academicPassed = javaPass AND sqlPass AND webPass AND aptitudePass
+                      AND commPass AND percentage >= 40
+    academicResult = academicPassed ? "PASSED" : "FAILED"
+
+    IF NOT academicPassed
+        grade = "F"
+    ELSE IF percentage >= 85
+        grade = "A+"
+    ELSE IF percentage >= 75
+        grade = "A"
+    ELSE IF percentage >= 65
+        grade = "B"
+    ELSE IF percentage >= 50
+        grade = "C"
+    ELSE
+        grade = "D"
+    END IF
+
+    -- ATTENDANCE --
+    Read total classes conducted
+    WHILE total classes < 1 OR total classes > 300
+        Print "Invalid value" message
+        Read total classes again
+    END WHILE
+
+    Read classes attended
+    WHILE classes attended < 0 OR classes attended > total classes
+        Print "Invalid attendance" message
+        Read classes attended again
+    END WHILE
+    Print "Attendance accepted."
+
+    attendance percentage = ((double) classes attended / total classes) * 100
+    attendance status = (attendance percentage >= 75) ? "REGULAR" : "SHORTAGE"   (ternary)
+
+    -- ASSIGNMENTS --
+    Read number of assignments to enter
+    WHILE number of assignments < 1 OR number of assignments > 10
+        Print "Invalid value" message
+        Read number of assignments again
+    END WHILE
+
+    Set assignment total = 0
+    Set valid assignment count = 0
+
+    FOR i = 1 TO number of assignments
+        Read assignment score
+
+        IF score == -1
+            Print "Assignment entry completed early."
+            BREAK
+        END IF
+
+        IF score < 0 OR score > 10
+            Print "Invalid score. Assignment skipped." message
+            CONTINUE
+        END IF
+
+        Print "Assignment score accepted."
+        assignment total = assignment total + score
+        valid assignment count = valid assignment count + 1
+    END FOR
+
+    IF valid assignment count > 0
+        assignment average = (double) assignment total / valid assignment count
+    ELSE
+        assignment average = 0.00
+    END IF
+
+    assignmentPassed = (valid assignment count > 0) AND (assignment average >= 5)
+    assignment status = assignmentPassed ? "SATISFACTORY" : "NEEDS IMPROVEMENT"   (ternary)
+
+    -- SCHOLARSHIP --
+    IF academicPassed AND percentage >= 85 AND attendance percentage >= 85
+        scholarship percent = 10
+    ELSE IF academicPassed AND percentage >= 75 AND attendance percentage >= 75
+        scholarship percent = 5
+    ELSE
+        scholarship percent = 0
+    END IF
+
+    scholarship amount = base fee * scholarship percent / 100
+    final payable fee  = base fee - scholarship amount
+
+    -- FEE PAYMENT --
+    Print final payable fee
+    Read amount paid
+    WHILE amount paid < 0 OR amount paid > final payable fee
+        Print "Invalid amount" message
+        Read amount paid again
+    END WHILE
+
+    fee balance = final payable fee - amount paid
+    fee status = (fee balance == 0) ? "PAID" : "PENDING"   (ternary)
+
+    -- FINAL CLEARANCE --
+    cleared = academicPassed AND (attendance percentage >= 75)
+               AND assignmentPassed AND (fee balance == 0)
+    clearance status = cleared ? "CLEARED FOR NEXT SEMESTER" : "ACTION REQUIRED"   (ternary)
+
+    -- REPORT --
+    Print complete student report (profile, academic summary, attendance summary,
+        assignment summary, fee summary, final status)
+
+    Print FAILED CONDITIONS section:
+        IF NOT javaPass          -> "Java marks are below 35."
+        IF NOT sqlPass           -> "SQL marks are below 35."
+        IF NOT webPass           -> "Web Technology marks are below 35."
+        IF NOT aptitudePass      -> "Aptitude marks are below 35."
+        IF NOT commPass          -> "Communication marks are below 35."
+        IF percentage < 40       -> "Overall percentage is below 40%."
+        IF attendance % < 75     -> "Attendance is below 75%."
+        IF valid count > 0 AND assignment average < 5 -> "Assignment average is below 5.00."
+        IF valid count == 0      -> "No valid assignment score was entered."
+        IF fee balance != 0      -> "Semester fee is pending."
+        IF none of the above     -> print "None"
+
+    Print RECOMMENDATIONS section:
+        IF any subject failed        -> "Revisit the failed subject and complete additional practice."
+        IF percentage < 40            -> "Improve overall academic performance."
+        IF attendance % < 75          -> "Attend classes regularly and clear the attendance shortage."
+        IF NOT assignmentPassed       -> "Complete assignments consistently and maintain an average of at least 5.00."
+        IF fee balance != 0           -> "Pay the pending semester fee before clearance."
+        IF cleared                    -> "Maintain the current performance in the next semester."
+
+    -- REPEAT? --
+    Print "Do you want to process another student?" menu (1 = Yes, 0 = No)
+    Read choice
+    WHILE choice is not 0 AND not 1
+        Print "Invalid choice" message
+        Read choice again
+    END WHILE
+
+WHILE choice == 1
+
+Print "Thank you for using CampusTrack."
+Close Scanner
+
+STOP

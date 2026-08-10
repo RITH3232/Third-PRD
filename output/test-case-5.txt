@@ -1,0 +1,93 @@
+========================================================
+                    CAMPUSTRACK
+========================================================
+       Student Academic Management System
+--------------------------------------------------------
+Enter student ID: Enter full name: Enter age: Age accepted.
+Enter email: 
+Select course:
+1. BCA
+2. B.Sc Computer Science
+3. B.E/B.Tech
+4. MCA
+5. Other
+
+Enter course choice: Course selected: B.E/B.Tech
+Enter semester (1-8): Enter career goal: 
+Enter Java marks: Java marks accepted.
+Enter SQL marks: SQL marks accepted.
+Enter Web Technology marks: Web Technology marks accepted.
+Enter Aptitude marks: Aptitude marks accepted.
+Enter Communication marks: Communication marks accepted.
+
+Enter total classes conducted: Enter classes attended: Attendance accepted.
+
+How many assignment scores do you want to enter? 
+Enter score for assignment 1 (0-10, -1 to finish): Assignment score accepted.
+
+Enter score for assignment 2 (0-10, -1 to finish): Invalid score. Assignment 2 skipped.
+
+Enter score for assignment 3 (0-10, -1 to finish): Assignment score accepted.
+
+Enter score for assignment 4 (0-10, -1 to finish): Assignment entry completed early.
+
+Final payable fee: ₹47500.00
+Enter amount paid: 
+========================================================
+                 STUDENT SEMESTER REPORT
+========================================================
+Student ID: STU105
+Student Name: Meera Nair
+Age: 24
+Email: meera@gmail.com
+Course: B.E/B.Tech
+Semester: 6
+Career Goal: Become a cloud architect
+
+---------------- ACADEMIC SUMMARY --------------------
+Java Marks: 80
+SQL Marks: 80
+Web Technology Marks: 80
+Aptitude Marks: 80
+Communication Marks: 80
+Total Marks: 400/500
+Percentage: 80.00%
+Academic Result: PASSED
+Grade: A
+
+---------------- ATTENDANCE SUMMARY ------------------
+Classes Conducted: 100
+Classes Attended: 100
+Attendance Percentage: 100.00%
+Attendance Status: REGULAR
+
+---------------- ASSIGNMENT SUMMARY ------------------
+Valid Assignments: 2
+Assignment Total: 14
+Assignment Average: 7.00
+Assignment Status: SATISFACTORY
+
+---------------- FEE SUMMARY -------------------------
+Base Semester Fee: ₹50000.00
+Scholarship Percentage: 5%
+Scholarship Amount: ₹2500.00
+Final Payable Fee: ₹47500.00
+Amount Paid: ₹47500.00
+Fee Balance: ₹0.00
+Fee Status: PAID
+
+---------------- FINAL STATUS ------------------------
+Semester Clearance: CLEARED FOR NEXT SEMESTER
+
+---------------- FAILED CONDITIONS -------------------
+None
+
+---------------- RECOMMENDATIONS ---------------------
+Maintain the current performance in the next semester.
+========================================================
+
+Do you want to process another student?
+1. Yes
+0. No
+Enter choice: 
+Thank you for using CampusTrack.
